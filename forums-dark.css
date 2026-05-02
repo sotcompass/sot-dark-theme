@@ -1,0 +1,304 @@
+:root {
+    --forum-text-light: #e7e9ea;
+    --forum-text-light-accent: #ddd;
+    --forum-link-accent: #58ddad;
+    --forum-post-body: #c9c3b3;
+
+    --forum-special-post-body: #2d2d2d;
+    --forum-special-blockquote-bg: rgba(138, 138, 138, 0.08);
+    --forum-special-blockquote-border: #555;
+    --forum-special-blockquote-text: #e6e1d3;
+
+    --forum-special-overlay-teal: rgba(20, 80, 65, 0.35);
+    --forum-special-overlay-muted: rgba(43, 43, 43, 0.18);
+    --forum-control-bar-overlay: rgba(120, 170, 155, 0.42);
+}
+
+/* ============================================
+   Base forum colors
+============================================ */
+.forum {
+    background-color: var(--forum-color-e2dfd8);
+}
+
+.category-list__title,
+.category-list__description,
+.category-list__description p,
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .topic-list__topic__timeago time.timeago,
+.topic-list__topic__teaser-timeago time.timeago {
+    color: #d8d0bf;
+}
+
+/* Light text */
+.categories__title,
+.category__header,
+.category .subcategories__header,
+.category-list .category-stat__label,
+.category-list .category-stat,
+.category-list__last-post__content,
+.breadcrumb-container .breadcrumbs__crumb.active,
+.breadcrumb-container .breadcrumbs > li + li::before,
+.topic__title,
+.topic__state,
+.forum .pagination .pagination-item,
+.category-list-legacy .category-stat,
+.category-list-legacy .category-stat__label,
+.category-list-legacy__title,
+.forum-profile__user__username,
+.forum-profile__user__stats .stat div,
+.forum-profile__section h1 {
+    color: var(--forum-text-light);
+}
+
+/* Accent / secondary text */
+.forum-profile__user__meta time,
+.category-list-legacy__description p,
+.post-bar .control-bar__group .topic__stat {
+    color: var(--forum-text-light-accent) !important;
+}
+
+.topic__posts {
+    margin-bottom: 32px;
+}
+
+/* Neutral text */
+.forum-profile__user__meta-section,
+.forum-profile__user__stats .stat-label,
+.category-list-legacy .category-list__last-post__content,
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .teaser-card .post-content {
+    color: var(--forum-post-body);
+}
+
+/* ============================================
+   Normal post styling
+============================================ */
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .post__author-group,
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .post__tools-menu .listbox__current {
+    color: var(--forum-text-light);
+}
+
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .post__author-group--days-at-sea .days-at-sea,
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .topic-list__topic__username,
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .icon {
+    color: var(--forum-text-light-accent);
+}
+
+/* Topic list stats / titles / buttons */
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .topic-list__topic__stat {
+    color: var(--forum-text-light);
+}
+
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .topic-list__topic__content-title,
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .link-button,
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .teaser-card a.permalink,
+.topic-list__topic:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .category-list__teaser__permalink {
+    color: var(--forum-link-accent) !important;
+}
+
+.category-list__teaser__permalink {
+    color: var(--forum-link-accent) !important;
+}
+
+/* ============================================
+   Global links / accents
+============================================ */
+.breadcrumb-container .breadcrumbs__crumb a,
+.breadcrumb-container .breadcrumb-rss,
+.post__last-version,
+.category-list-legacy__children-item-link,
+.post-list__post__info__author a,
+.post-list__post__category a,
+.forum-profile__posts .post-list__post__title,
+.post-content-markup p > a:not(.mention),
+.category-list-legacy a.category-list-legacy__title-link {
+    color: var(--forum-link-accent) !important;
+}
+
+/* Spacing */
+.breadcrumb-container .breadcrumbs > li + li::before {
+    margin: 0 4px;
+}
+
+/* Post links (normal posts only) */
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .post__author a,
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .post__tools a,
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .link-button,
+.topic__post:not(:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned)) .mention.plugin-mentions-user.plugin-mentions-a,
+.post-content-markup a:not(.mention) {
+    color: var(--forum-link-accent) !important;
+}
+
+/* ============================================
+   Typography
+============================================ */
+.listbox__current,
+.listbox__option,
+.listbox__option__label {
+    font-family: "Manuskript", "Georgia", "serif";
+    font-size: calc(14px * var(--typography-scale-font-size-manuskript-body-small, 1));
+    line-height: calc(20px * var(--typography-scale-line-height-manuskript-body-small, 1));
+    text-transform: capitalize;
+}
+
+@media screen and (min-width: 2000px) {
+    .listbox__current,
+    .listbox__option,
+    .listbox__option__label {
+        font-size: calc(18px * var(--typography-scale-font-size-manuskript-body-small, 1));
+    }
+}
+
+.forum-navigation__link {
+    font-family: "Manuskript", "Georgia", "serif";
+    font-size: calc(14px * var(--typography-scale-font-size-manuskript-body-small, 1));
+    line-height: calc(20px * var(--typography-scale-line-height-manuskript-body-small, 1));
+    text-transform: unset;
+}
+
+.transparent-button {
+    font-family: "Manuskript", "Georgia", "serif";
+    font-size: calc(16px * var(--typography-scale-font-size-manuskript-body-small, 1));
+    line-height: calc(20px * var(--typography-scale-line-height-manuskript-body-small, 1));
+}
+
+.breadcrumb-container .breadcrumbs__crumb {
+    text-transform: unset;
+    font-size: 16px;
+}
+
+/* ============================================
+   Post content
+============================================ */
+.forum .post-content-markup p,
+.forum .post-content-markup li {
+    color: var(--forum-post-body);
+}
+
+.forum .post-content-markup blockquote {
+    background-color: #e5e5e50f;
+}
+
+/* Special post content */
+.topic__post:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .post-content-markup p,
+.topic__post:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .post-content-markup li {
+    color: var(--forum-special-post-body);
+}
+
+.topic__post:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .post-content-markup blockquote {
+    background-color: var(--forum-special-blockquote-bg);
+    border-left: 3px solid var(--forum-special-blockquote-border);
+    color: var(--forum-special-blockquote-text);
+}
+
+/* ============================================
+   Special post overlays - full topic posts
+============================================ */
+.topic__post:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .post {
+    position: relative;
+    isolation: isolate;
+}
+
+.topic__post:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .post > * {
+    position: relative;
+    z-index: 2;
+}
+
+.topic__post:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .post::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.topic__post:is(.post--rare-official, .post--rare-employee, .post--pinned) .post::after {
+    background: var(--forum-special-overlay-teal);
+}
+
+.topic__post:is(.post--quartermasters, .post--deckhands) .post::after {
+    background: var(--forum-special-overlay-muted);
+}
+
+/* ============================================
+   Special post overlays - topic list cards
+============================================ */
+.topic-list__topic:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .topic-list__container {
+    position: relative;
+    isolation: isolate;
+}
+
+.topic-list__topic:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .topic-list__container > * {
+    position: relative;
+    z-index: 2;
+}
+
+.topic-list__topic:is(.post--rare-official, .post--rare-employee, .post--quartermasters, .post--deckhands, .post--pinned) .topic-list__container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.topic-list__topic:is(.post--rare-official, .post--rare-employee, .post--pinned) .topic-list__container::after {
+    background: var(--forum-special-overlay-teal);
+}
+
+.topic-list__topic:is(.post--quartermasters, .post--deckhands) .topic-list__container::after {
+    background: var(--forum-special-overlay-muted);
+}
+
+/* ============================================
+   Control bar image mask overlay
+============================================ */
+.post-bar .control-bar {
+    position: relative;
+}
+
+.post-bar .control-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background: var(--forum-control-bar-overlay);
+
+    -webkit-mask-image: url("../path/to/the/same-control-bar-bg.png");
+    mask-image: url("../path/to/the/same-control-bar-bg.png");
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+.post-bar .control-bar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   Misc
+============================================ */
+.forum-navigation__link--selected .forum-navigation__link-inner::before,
+.forum-navigation__link:focus .forum-navigation__link-inner::before {
+    bottom: -8px;
+}
+
+.forum-profile__posts .post-list__post__title,
+.post-list__post__info__author a,
+.post-list__post__category a {
+    font-weight: normal;
+}
+
+.full-width-season-panel__content__snippet {
+    font-family: "Windlass", "Georgia", "serif";
+    text-transform: unset;
+}
